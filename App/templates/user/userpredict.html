@@ -1,0 +1,31 @@
+{% extends 'user/userbase.html' %}
+
+{% block content %}
+<section id="gcn-prediction" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>GCN Prediction</h2>
+  </div>
+
+  <div class="container" data-aos="fade" data-aos-delay="100">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <form method="POST" class="form-group" data-aos="fade-up" data-aos-delay="200">
+          {% csrf_token %}
+          <input type="text" name="input_data" class="form-control" placeholder="Enter comma-separated values..." required>
+          <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary">Predict</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if prediction_result %}
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-6 text-center">
+        <h3 class="alert alert-success">Predicted Label: {{ prediction_result }}</h3>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
